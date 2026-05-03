@@ -227,8 +227,8 @@ group("pdfium_public_headers") {
   ]
 }
 
-component("pdfium") {
-  output_name = "pdfium"
+component("pdfium_core") {
+  output_name = "pdfium_core"
   libs = []
   configs += [ ":pdfium_strict_config" ]
   public_configs = [ ":pdfium_public_config" ]
@@ -290,6 +290,11 @@ if (pdf_enable_freetype) {
       public_deps += [ "//build/config/freetype" ]
     }
   }
+}
+
+group("pdfium") {
+  deps = [":pdfium_core" ]
+  public_deps = [":pdfium_core" ]
 }
 
 # Targets below this are only visible within this file.
